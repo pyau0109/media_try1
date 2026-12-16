@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>外籍看護懷孕事件引發的媒體輿論｜數據追蹤專題報導</title>
+  <meta name="description" content="從社群聲量、雇主痛點到制度困境的數據追蹤報導（2026/03/01 – 2026/10/31），呈現社群與新聞輿論洞察，促進長照與移工政策討論。" />
+  <!-- Google Fonts：新聞標題襯線體 + 內文與數據無襯線體 -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700&family=Noto+Serif+TC:wght@600;700;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- 頂部閱讀進度條 -->
+  <div class="reading-progress-bar" id="reading-progress-bar" aria-hidden="true"></div>
+
+  <!-- 0. 頂部固定導覽列（Sticky Navbar） -->
+  <header class="site-header" id="site-header">
+    <div class="container nav-container">
+      <a href="#hero" class="brand-logo" aria-label="回到專題頂部">
+        <span class="brand-badge">DATA JOURNALISM</span>
+        <span class="brand-title">長照與移工輿論追蹤</span>
+      </a>
+
+      <button
+        class="nav-toggle"
+        id="nav-toggle"
+        type="button"
+        aria-expanded="false"
+        aria-controls="nav-menu"
+        aria-label="開啟或關閉導覽選單"
+      >
+        <span class="hamburger-line"></span>
+        <span class="hamburger-line"></span>
+        <span class="hamburger-line"></span>
+      </button>
+
+      <nav class="nav-menu" id="nav-menu" aria-label="專題章節導覽">
+        <ul class="nav-list">
+          <li><a href="#background" class="nav-link">研究背景</a></li>
+          <li><a href="#trends" class="nav-link">聲量趨勢</a></li>
+          <li><a href="#diffusion" class="nav-link">來源擴散</a></li>
+          <li><a href="#pain-points" class="nav-link">雇主痛點</a></li>
+          <li><a href="#stance-policy" class="nav-link">立場與政策對照</a></li>
+          <li><a href="#methodology" class="nav-link">研究限制</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero 主視覺區（含視差滾動） -->
+    <section class="hero-section" id="hero">
+      <!-- 視差背景裝飾圖層 -->
+      <div class="hero-parallax-layer layer-grid" data-parallax-speed="0.18" aria-hidden="true"></div>
+      <div class="hero-parallax-layer layer-shapes" data-parallax-speed="0.32" aria-hidden="true">
+        <svg viewBox="0 0 1440 700" preserveAspectRatio="xMidYMid slice" class="hero-bg-svg">
+          <circle cx="1180" cy="160" r="210" fill="var(--color-primary)" opacity="0.08" />
+          <circle cx="220" cy="520" r="170" fill="var(--color-secondary)" opacity="0.08" />
+          <circle cx="980" cy="540" r="130" fill="var(--color-sage)" opacity="0.18" />
+          <path d="M-50,460 Q320,340 680,440 T1490,320" fill="none" stroke="var(--color-primary)" stroke-width="2" stroke-dasharray="6 8" opacity="0.25" />
+          <path d="M-50,500 Q360,390 740,480 T1490,360" fill="none" stroke="var(--color-secondary)" stroke-width="2" opacity="0.22" />
+        </svg>
+      </div>
+
+      <div class="container hero-content">
+        <div class="editorial-kicker">
+          <span class="kicker-tag">長照議題專題報導</span>
+          <span class="kicker-period" id="hero-period"></span>
+        </div>
+
+        <h1 class="hero-title" id="hero-title"></h1>
+        <p class="hero-subtitle" id="hero-subtitle"></p>
+
+        <div class="hero-lead-box reveal-on-scroll">
+          <p class="hero-lead-text" id="hero-lead-text"></p>
+          <div class="hero-audience-tags">
+            <span class="audience-pill">報導視角：第三方長照議題記者</span>
+            <span class="audience-pill">政策對話對象：勞動部、衛福部、長照家庭雇主</span>
+          </div>
+        </div>
+
+        <!-- 核心研究問題（4 張互動小卡，由 script.js 動態渲染） -->
+        <div class="research-questions-wrapper" id="background">
+          <div class="subsection-header">
+            <span class="section-index">00 / 核心研究提問</span>
+            <h2 class="subsection-title">四個問題，拆解社群情緒背後的制度斷層</h2>
+            <p class="subsection-hint">點擊或懸停卡片，檢視各研究提問的觀察切入點</p>
+          </div>
+          <div class="rq-grid" id="rq-grid"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 1. 聲量趨勢觀測（Trend Analysis） -->
+    <section class="report-section" id="trends">
+      <div class="container">
+        <header class="section-header reveal-on-scroll">
+          <span class="section-index">01 / 聲量趨勢觀測（TREND ANALYSIS）</span>
+          <h2 class="section-title">從潛伏到引爆：十月單月引爆全期逾四成討論熱度</h2>
+          <p class="section-desc">
+            追蹤 2026 年 3 月至 10 月共 8 個月的社群與新聞資料庫，事件在 10 月初由 Threads 雇主求助貼文點燃，並隨著官方澄清與媒體個案報導出現三波明顯高峰。
+          </p>
+        </header>
+
+        <!-- 關鍵數據亮點卡（由 script.js 動態渲染） -->
+        <div class="kpi-grid reveal-on-scroll" id="trend-kpi-grid"></div>
+
+        <!-- 互動折線圖卡片 -->
+        <article class="chart-card reveal-on-scroll">
+          <div class="chart-card-header">
+            <div>
+              <h3 class="chart-title" id="trend-chart-title"></h3>
+              <p class="chart-subtitle" id="trend-chart-subtitle"></p>
+            </div>
+            <!-- 互動切換按鈕 -->
+            <div class="segmented-control" role="group" aria-label="趨勢圖時間尺度切換">
+              <button type="button" class="segment-btn active" data-trend-mode="eightMonths">
+                全期 8 個月（3月–10月）
+              </button>
+              <button type="button" class="segment-btn" data-trend-mode="octoberStages">
+                10月爆發期（醞釀／爆發／擴散）
+              </button>
+            </div>
+          </div>
+
+          <!-- 階段圖例與快速篩選（10月模式顯示） -->
+          <div class="phase-legend-bar" id="trend-phase-bar"></div>
+
+          <!-- SVG 折線圖容器 -->
+          <div class="svg-chart-wrapper" id="trend-chart-container"></div>
+
+          <!-- 關鍵事件節點互動說明面板 -->
+          <div class="milestone-panel" id="trend-milestone-panel"></div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 視差過場橫幅 1 -->
+    <aside class="parallax-banner" aria-label="報導觀察引言">
+      <div class="banner-parallax-bg" data-parallax-speed="0.22" aria-hidden="true"></div>
+      <div class="container banner-inner reveal-on-scroll">
+        <span class="banner-label">輿論擴散觀察</span>
+        <blockquote class="banner-quote">
+          「超過九成聲量集中於演算法高度推播的社群平台，當制度細節在短貼文中被簡化為『雇主無償養全家』，焦慮便迅速取代了對現行轉出與喘息機制的理性檢視。」
+        </blockquote>
+      </div>
+    </aside>
+
+    <!-- 2. 來源分佈與傳播擴散（Source & Diffusion） -->
+    <section class="report-section section-alt" id="diffusion">
+      <div class="container">
+        <header class="section-header reveal-on-scroll">
+          <span class="section-index">02 / 來源分佈與傳播擴散（SOURCE &amp; DIFFUSION）</span>
+          <h2 class="section-title">社群平台主導 92.9% 聲量，Threads 引爆、新聞粉專放大</h2>
+          <p class="section-desc">
+            輿論並非由傳統新聞稿率先發動，而是呈現「草根社群引爆 → 政黨與主流媒體粉專轉載 → 官方澄清留言區延燒」的三階段擴散路徑。
+          </p>
+        </header>
+
+        <div class="two-col-grid diffusion-grid">
+          <!-- 左欄：來源佔比互動環圈圖 -->
+          <article class="chart-card reveal-on-scroll">
+            <div class="chart-card-header compact">
+              <div>
+                <h3 class="chart-title">媒體來源結構佔比</h3>
+                <p class="chart-subtitle">滑鼠懸停或點擊區塊檢視各來源主力平台</p>
+              </div>
+            </div>
+            <div class="donut-layout">
+              <div class="svg-donut-wrapper" id="source-donut-container"></div>
+              <div class="donut-legend-list" id="source-donut-legend"></div>
+            </div>
+          </article>
+
+          <!-- 右欄：熱門頻道 Top 10 橫向長條圖 -->
+          <article class="chart-card reveal-on-scroll">
+            <div class="chart-card-header compact">
+              <div>
+                <h3 class="chart-title">熱門討論頻道 Top 10</h3>
+                <p class="chart-subtitle">涵蓋 Threads 關鍵字、政黨粉專、主流新聞台與事實查核中心（單位：則）</p>
+              </div>
+            </div>
+            <div class="svg-chart-wrapper" id="top-channels-container"></div>
+          </article>
+        </div>
+
+        <!-- 傳播路徑三階段時間軸 -->
+        <article class="timeline-card reveal-on-scroll">
+          <div class="timeline-card-header">
+            <h3 class="chart-title">輿論傳播路徑三階段演變</h3>
+            <p class="chart-subtitle">從個人經驗貼文到公共政策攻防的擴散軌跡</p>
+          </div>
+          <div class="diffusion-steps-grid" id="diffusion-steps-grid"></div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 3. 雇主三大痛點與交叉連動（Employer Pain Points） -->
+    <section class="report-section" id="pain-points">
+      <div class="container">
+        <header class="section-header reveal-on-scroll">
+          <span class="section-index">03 / 雇主三大痛點與交叉連動（EMPLOYER PAIN POINTS）</span>
+          <h2 class="section-title">解約卡關引爆經濟焦慮：67.2% 貼文直指無法解約與轉出困境</h2>
+          <p class="section-desc">
+            針對雇主困境相關貼文進行維度標註，去重後共 4,519 則貼文，但三項痛點累計提及 5,170 則，顯示多數家庭面臨的是環環相扣的複合型壓力。
+          </p>
+        </header>
+
+        <!-- 核心洞察摘要橫幅（由 script.js 動態渲染） -->
+        <div class="insight-summary-strip reveal-on-scroll" id="pain-summary-strip"></div>
+
+        <div class="two-col-grid pain-grid">
+          <!-- 左欄：雇主三大痛點互動長條圖 -->
+          <article class="chart-card reveal-on-scroll">
+            <div class="chart-card-header">
+              <div>
+                <h3 class="chart-title">雇主三大核心痛點聲量排行</h3>
+                <p class="chart-subtitle" id="pain-chart-subtitle"></p>
+              </div>
+              <!-- 切換「提及則數」與「提及率（%）」 -->
+              <div class="segmented-control" role="group" aria-label="痛點圖表指標切換">
+                <button type="button" class="segment-btn active" data-pain-metric="count">
+                  提及則數
+                </button>
+                <button type="button" class="segment-btn" data-pain-metric="mentionRate">
+                  提及率（%）
+                </button>
+              </div>
+            </div>
+            <div class="svg-chart-wrapper" id="pain-points-container"></div>
+            <div class="pain-detail-cards" id="pain-detail-cards"></div>
+          </article>
+
+          <!-- 右欄：痛點交叉連動分析卡片 -->
+          <article class="chart-card reveal-on-scroll">
+            <div class="chart-card-header compact">
+              <div>
+                <h3 class="chart-title">痛點交叉連動分析</h3>
+                <p class="chart-subtitle">解約程序停滯如何連帶觸發經濟支出與照顧空窗</p>
+              </div>
+            </div>
+            <div class="cross-linkage-wrapper" id="cross-linkage-container"></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 視差過場橫幅 2 -->
+    <aside class="parallax-banner banner-policy" aria-label="政策對話引言">
+      <div class="banner-parallax-bg" data-parallax-speed="0.2" aria-hidden="true"></div>
+      <div class="container banner-inner reveal-on-scroll">
+        <span class="banner-label">制度對話視角</span>
+        <blockquote class="banner-quote">
+          「保障女性移工的生育權與工作權，不應與失能家庭的長照延續性形成零和對立。當法規禁止解僱卻缺乏即時替代人力與過渡補助，基層雇主便成為制度摩擦的第一線承擔者。」
+        </blockquote>
+      </div>
+    </aside>
+
+    <!-- 4. 【待補數據區】正反立場比較與政策回應連動 -->
+    <section class="report-section section-alt" id="stance-policy">
+      <div class="container">
+        <header class="section-header reveal-on-scroll">
+          <div class="section-tag-row">
+            <span class="section-index">04 / 正反立場比較與政策回應連動</span>
+            <span class="pending-badge" id="section4-status-badge">資料擴充模組（支援一鍵替換數據）</span>
+          </div>
+          <h2 class="section-title">情緒指標失真之後：人工立場標註與政府闢謠時序對照</h2>
+          <p class="section-desc">
+            初步透過 OpView 自動化情緒分析發現，社群正面與負面聲量極度懸殊，且系統判定的「正面」多夾雜反諷與歧視言論。本專題改採人工維度標註雙方核心立場，並對照主管機關回應後的輿論變化。
+          </p>
+        </header>
+
+        <!-- 模組 A：正反兩方立場聲量對比圖與論點落差表 -->
+        <article class="chart-card reveal-on-scroll module-card">
+          <div class="chart-card-header">
+            <div>
+              <span class="module-kicker">模組 A｜立場光譜與核心論點對照</span>
+              <h3 class="chart-title">自動化情緒指標侷限 vs. 人工立場維度分佈</h3>
+              <p class="chart-subtitle">比較「雇主與制度檢討方」與「移工人權與生育權支持方」之聲量結構與資訊落差</p>
+            </div>
+          </div>
+
+          <!-- 自動化情緒分析限制說明卡（由 script.js 動態渲染） -->
+          <div class="sentiment-audit-box" id="sentiment-audit-box"></div>
+
+          <!-- 立場雙向對比圖 -->
+          <div class="stance-chart-area">
+            <div class="svg-chart-wrapper" id="stance-chart-container"></div>
+          </div>
+
+          <!-- 雙方核心論點與資訊落差比較表 -->
+          <div class="table-responsive" id="stance-comparison-table-wrapper"></div>
+        </article>
+
+        <!-- 模組 B：雇主主張與政府闢謠／政策調整時間軸對照 -->
+        <article class="chart-card reveal-on-scroll module-card">
+          <div class="chart-card-header">
+            <div>
+              <span class="module-kicker">模組 B｜政策攻防與聲量波動追蹤</span>
+              <h3 class="chart-title">雇主訴求演變與勞動部／衛福部回應時間軸</h3>
+              <p class="chart-subtitle">檢視各時間節點之民間訴求、主管機關闢謠／政策說明及後續聲量增減幅度</p>
+            </div>
+          </div>
+          <div class="policy-timeline-list" id="policy-timeline-container"></div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 5. 研究方法與資料蒐集限制（Methodology & Limitations） -->
+    <section class="report-section" id="methodology">
+      <div class="container">
+        <header class="section-header reveal-on-scroll">
+          <span class="section-index">05 / 研究方法與資料蒐集限制（METHODOLOGY &amp; LIMITATIONS）</span>
+          <h2 class="section-title">觀測邏輯說明與社群語料分析的四大限制</h2>
+          <p class="section-desc">
+            為確保報導數據之透明度與嚴謹度，以下公開本研究於 OpView 社群口碑資料庫之觀測設定邏輯，以及在自動化語意分析過程中所辨識出的限制。
+          </p>
+        </header>
+
+        <!-- OpView 觀測條件概念卡 -->
+        <article class="methodology-spec-card reveal-on-scroll" id="methodology-spec-card"></article>
+
+        <!-- 四大研究困難卡片 -->
+        <div class="limitations-grid reveal-on-scroll" id="limitations-grid"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 頁尾（Footer） -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <p class="footer-credit" id="footer-credit"></p>
+        <p class="footer-note">本專題旨在透過客觀輿情數據，促成雇主權益、長照資源與移工生育保障之間的理性政策對話。</p>
+      </div>
+      <a href="#hero" class="back-to-top">回到頂部 ↑</a>
+    </div>
+  </footer>
+
+  <!-- 全域跟隨游標動態提示框（Custom Tooltip） -->
+  <div class="custom-tooltip" id="custom-tooltip" role="tooltip" aria-hidden="true"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
