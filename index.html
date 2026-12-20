@@ -131,14 +131,6 @@
             <div class="news-screenshots-grid" id="news-screenshots-grid"></div>
 
             <div class="news-links-strip" id="news-links-strip"></div>
-
-            <div class="chart-source-bar">
-              <span>資料來源：</span>
-              <a href="https://news.tvbs.com.tw/life/4032045" target="_blank" rel="noopener noreferrer">TVBS 新聞網</a> ·
-              <a href="https://today.line.me/tw/v3/article/mWpzR1m" target="_blank" rel="noopener noreferrer">LINE TODAY</a> ·
-              <a href="https://www.i-meihua.com/Article/Detail/57098" target="_blank" rel="noopener noreferrer">梅花新聞網</a> ·
-              <a href="https://news.ebc.net.tw/news/society/574247" target="_blank" rel="noopener noreferrer">東森新聞</a>
-            </div>
           </article>
         </div>
       </div>
@@ -180,10 +172,6 @@
             >勞動部官方指引 ↗</a>
           </div>
           <div class="guideline-cards-grid" id="guideline-cards-grid"></div>
-          <div class="chart-source-bar">
-            <span>資料來源：</span>
-            <a href="https://www.wda.gov.tw/News_Content.aspx?n=66&s=17377" target="_blank" rel="noopener noreferrer">勞動部勞動力發展署（2025/01/06）</a>
-          </div>
         </article>
       </div>
     </section>
@@ -221,11 +209,6 @@
           <div class="phase-legend-bar" id="trend-phase-bar"></div>
           <div class="svg-chart-wrapper" id="trend-chart-container"></div>
           <div class="milestone-panel" id="trend-milestone-panel"></div>
-
-          <div class="chart-source-bar">
-            <span>資料來源：</span>
-            <a href="https://www.opview.com.tw/" target="_blank" rel="noopener noreferrer">OpView 社群口碑資料庫（2026/03–2026/10）</a>｜本研究整理
-          </div>
         </article>
 
         <!-- 3月前導事件與實際留言摘錄 -->
@@ -237,12 +220,6 @@
             </div>
           </div>
           <div class="march-events-grid" id="march-events-grid"></div>
-          <div class="chart-source-bar">
-            <span>相關連結：</span>
-            <a href="https://reurl.cc/Wy3aRL" target="_blank" rel="noopener noreferrer">BBC 中文 FB 貼文</a> ·
-            <a href="https://www.threads.com/@kaphuetiunn/post/DV0CYA_E4h_" target="_blank" rel="noopener noreferrer">Threads 闢謠建議</a> ·
-            <a href="https://reurl.cc/69agXV" target="_blank" rel="noopener noreferrer">TFC 台灣事實查核中心</a>
-          </div>
         </article>
       </div>
     </section>
@@ -267,10 +244,6 @@
               <div class="svg-donut-wrapper" id="source-donut-container"></div>
               <div class="donut-legend-list" id="source-donut-legend"></div>
             </div>
-            <div class="chart-source-bar">
-              <span>資料來源：</span>
-              <a href="https://www.opview.com.tw/" target="_blank" rel="noopener noreferrer">OpView 社群口碑資料庫（2026）</a>
-            </div>
           </article>
 
           <article class="chart-card reveal-on-scroll">
@@ -281,49 +254,34 @@
               </div>
             </div>
             <div class="svg-chart-wrapper" id="top-channels-container"></div>
-            <div class="chart-source-bar">
-              <span>關鍵擴散貼文：</span>
-              <a href="https://www.facebook.com/reel/1888000508831182" target="_blank" rel="noopener noreferrer">TVBS Reel</a> ·
-              <a href="https://www.facebook.com/100063747805323/posts/1759995022802074/" target="_blank" rel="noopener noreferrer">FB 討論串</a> ·
-              <a href="https://www.threads.com/@yfeyes/post/DePRB0-j_wd" target="_blank" rel="noopener noreferrer">Threads 串文</a>
-            </div>
           </article>
         </div>
 
-        <!-- 10/13 勞動部闢謠前後文字雲對照 -->
+        <!-- 10/13 勞動部闢謠前後文字雲切換 -->
         <article class="chart-card reveal-on-scroll" style="margin-top: 24px;">
-          <div class="chart-card-header compact">
+          <div class="chart-card-header">
             <div>
               <h3 class="chart-title">10/13 勞動部澄清前後：社群文字雲變化</h3>
               <p class="chart-subtitle">
                 勞動部澄清家事移工適用無薪產假、無育嬰留停津貼，並提供 1966 長照 3.0 每年 52 日喘息服務
               </p>
             </div>
-            <a
-              href="https://www.mol.gov.tw/1607/1632/1633/99490/"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="source-pill-link"
-            >勞動部官方新聞稿 ↗</a>
+            <div class="segmented-control" role="group" aria-label="文字雲切換">
+              <button type="button" class="segment-btn active" data-wc-mode="before">
+                10/13 闢謠前
+              </button>
+              <button type="button" class="segment-btn" data-wc-mode="after">
+                10/13 闢謠後
+              </button>
+            </div>
           </div>
 
-          <div class="wordcloud-compare-grid">
-            <figure class="wc-figure">
-              <div class="wc-badge wc-before">10/13 闢謠前（2026/10/01–10/12）</div>
-              <img src="assets/wordcloud-before.png" alt="10/13勞動部闢謠前社群文字雲，焦點為無償月子中心與外傭懷孕" loading="lazy" />
-              <figcaption>討論聚焦「無償月子中心」、「外傭懷孕」、「黑戶寶寶」。</figcaption>
+          <div class="wordcloud-single-viewer" id="wordcloud-viewer">
+            <figure class="wc-figure wc-large">
+              <div class="wc-badge wc-before" id="wc-badge">10/13 闢謠前（2026/10/01–10/12）</div>
+              <img id="wc-image" src="assets/wordcloud-before.png" alt="10/13勞動部闢謠前社群文字雲，焦點為無償月子中心與外傭懷孕" />
+              <figcaption id="wc-caption">討論聚焦「無償月子中心」、「外傭懷孕」、「黑戶寶寶」。</figcaption>
             </figure>
-            <figure class="wc-figure">
-              <div class="wc-badge wc-after">10/13 闢謠後（2026/10/13–10/31）</div>
-              <img src="assets/wordcloud-after.png" alt="10/13勞動部闢謠後社群文字雲，焦點轉向勞動部、伺候安胎與合意解約" loading="lazy" />
-              <figcaption>關鍵字轉向「勞動部」、「伺候安胎」、「合意解約」、「空窗期」。</figcaption>
-            </figure>
-          </div>
-
-          <div class="chart-source-bar">
-            <span>資料來源：</span>
-            <a href="https://www.opview.com.tw/" target="_blank" rel="noopener noreferrer">OpView 社群口碑資料庫（2026/10/01–10/31）</a>｜
-            <a href="https://www.mol.gov.tw/1607/1632/1633/99490/" target="_blank" rel="noopener noreferrer">勞動部澄清新聞稿</a>
           </div>
         </article>
       </div>
@@ -361,13 +319,6 @@
           </div>
 
           <div class="stance-columns-grid" id="stance-columns-grid"></div>
-
-          <div class="chart-source-bar">
-            <span>資料來源：</span>
-            <a href="https://www.opview.com.tw/" target="_blank" rel="noopener noreferrer">OpView 社群口碑資料庫（2026）</a>｜
-            <a href="https://www.facebook.com/hashtag/%E5%8B%9E%E5%8B%95%E9%83%A8" target="_blank" rel="noopener noreferrer">FB 粉專台聯黨</a> ·
-            <a href="https://www.mol.gov.tw/1607/1632/1633/99490/" target="_blank" rel="noopener noreferrer">勞動部／移工在台灣／婦女新知等粉專回覆整理</a>
-          </div>
         </article>
       </div>
     </section>
@@ -397,10 +348,6 @@
             </div>
             <div class="svg-chart-wrapper" id="pain-points-container"></div>
             <div class="pain-detail-cards" id="pain-detail-cards"></div>
-            <div class="chart-source-bar">
-              <span>資料來源：</span>
-              <a href="https://www.opview.com.tw/" target="_blank" rel="noopener noreferrer">OpView 社群口碑資料庫（2026）</a>｜去重總貼文 4,519 則
-            </div>
           </article>
 
           <article class="chart-card reveal-on-scroll">
@@ -414,10 +361,6 @@
               <img src="assets/wordcloud-pain.png" alt="雇主痛點社群文字雲" loading="lazy" />
             </figure>
             <div class="pain-demands-list" id="pain-demands-list"></div>
-            <div class="chart-source-bar">
-              <span>資料來源：</span>
-              <a href="https://www.opview.com.tw/" target="_blank" rel="noopener noreferrer">OpView 社群口碑資料庫（2026）</a>
-            </div>
           </article>
         </div>
       </div>
@@ -479,7 +422,10 @@
         <p class="footer-credit" id="footer-credit"></p>
         <p class="footer-note" id="footer-note"></p>
       </div>
-      <a href="#hero" class="back-to-top">回到頂部 ↑</a>
+      <div class="footer-links">
+        <a href="https://www.google.com/" target="_blank" rel="noopener noreferrer" class="back-to-top">專題幕後 ↗</a>
+        <a href="#hero" class="back-to-top">回到頂部 ↑</a>
+      </div>
     </div>
   </footer>
 
