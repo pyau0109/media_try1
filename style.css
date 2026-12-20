@@ -1989,8 +1989,8 @@ body {
 
 .wc-figure {
   margin: 0;
-  background: #fff;
-  border: 1px solid var(--border-subtle);
+  background: transparent;
+  border: none;
   border-radius: var(--radius-md);
   padding: 14px;
   text-align: center;
