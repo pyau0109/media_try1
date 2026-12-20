@@ -930,6 +930,43 @@ const REPORT_DATA = {
       barSvg.appendChild(valTxt);
     });
     barContainer.appendChild(barSvg);
+
+    // 10/13 勞動部闢謠前後文字雲切換
+    const wcData = {
+      before: {
+        badge: "10/13 闢謠前（2026/10/01–10/12）",
+        badgeClass: "wc-badge wc-before",
+        src: "assets/wordcloud-before.png",
+        alt: "10/13勞動部闢謠前社群文字雲，焦點為無償月子中心與外傭懷孕",
+        caption: "討論聚焦「無償月子中心」、「外傭懷孕」、「黑戶寶寶」。"
+      },
+      after: {
+        badge: "10/13 闢謠後（2026/10/13–10/31）",
+        badgeClass: "wc-badge wc-after",
+        src: "assets/wordcloud-after.png",
+        alt: "10/13勞動部闢謠後社群文字雲，焦點轉向勞動部、伺候安胎與合意解約",
+        caption: "關鍵字轉向「勞動部」、「伺候安胎」、「合意解約」、「空窗期」。"
+      }
+    };
+
+    const wcButtons = document.querySelectorAll("[data-wc-mode]");
+    const wcBadge = document.getElementById("wc-badge");
+    const wcImg = document.getElementById("wc-image");
+    const wcCap = document.getElementById("wc-caption");
+
+    wcButtons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const mode = btn.dataset.wcMode;
+        const entry = wcData[mode];
+        if (!entry) return;
+        wcButtons.forEach((b) => b.classList.toggle("active", b.dataset.wcMode === mode));
+        wcBadge.className = entry.badgeClass;
+        wcBadge.textContent = entry.badge;
+        wcImg.src = entry.src;
+        wcImg.alt = entry.alt;
+        wcCap.textContent = entry.caption;
+      });
+    });
   }
 
   // 5. 渲染正反立場實際留言與滾動變色背景
@@ -1054,13 +1091,41 @@ const REPORT_DATA = {
 
     const form = document.getElementById("mailbox-form");
     const status = document.getElementById("form-status");
-    form.addEventListener("submit", (e) => {
+    const submitBtn = form.querySelector('button[type="submit"]');
+    const GAS_ENDPOINT =
+      "https://script.google.com/macros/s/AKfycbyE5zVAzITZT02b9wgQMjXl97_ZwA3Xw32VYbXakLIZ6fufNcICXRXW-8bEgvFJ0jbq1Q/exec";
+
+    form.addEventListener("submit", async (e) => {
       e.preventDefault();
       const role = document.getElementById("fb-role").value.trim();
-      const msg = document.getElementById("fb-message").value.trim();
-      if (!role || !msg) return;
-      status.textContent = `已收到來自「${role}」的寶貴意見，感謝您參與長照與移工政策討論！`;
-      form.reset();
+      const email = document.getElementById("fb-email").value.trim();
+      const message = document.getElementById("fb-message").value.trim();
+      if (!role || !message) return;
+
+      submitBtn.disabled = true;
+      status.textContent = "意見傳送中，請稍候⋯⋯";
+
+      try {
+        await fetch(GAS_ENDPOINT, {
+          method: "POST",
+          mode: "no-cors",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify({
+            name: role,
+            role,
+            identity: role,
+            email,
+            message,
+            submittedAt: new Date().toISOString()
+          })
+        });
+        status.textContent = `已收到來自「${role}」的寶貴意見並儲存完成，感謝您參與討論！`;
+        form.reset();
+      } catch (err) {
+        status.textContent = "傳送時發生錯誤，請檢查網路連線後再試一次。";
+      } finally {
+        submitBtn.disabled = false;
+      }
     });
   }
 
