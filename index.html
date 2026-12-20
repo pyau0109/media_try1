@@ -3,9 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>外籍看護懷孕事件引發的媒體輿論｜數據追蹤專題報導</title>
-  <meta name="description" content="從社群聲量、雇主痛點到制度困境的數據追蹤報導（2026/03/01 – 2026/10/31），呈現社群與新聞輿論洞察，促進長照與移工政策討論。" />
-  <!-- Google Fonts：新聞標題襯線體 + 內文與數據無襯線體 -->
+  <title>長照政策下的移工政策：從外籍幫傭懷孕爭議，看見雇主的真實困境</title>
+  <meta name="description" content="以 OpView 社群口碑資料庫觀測 2026 年 3 月至 10 月各大社群平台，從 10/3 Threads 求助貼文、法規演變、聲量擴散到雇主痛點與政策建議。" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700&family=Noto+Serif+TC:wght@600;700;900&display=swap" rel="stylesheet" />
@@ -20,7 +19,7 @@
     <div class="container nav-container">
       <a href="#hero" class="brand-logo" aria-label="回到專題頂部">
         <span class="brand-badge">DATA JOURNALISM</span>
-        <span class="brand-title">長照與移工輿論追蹤</span>
+        <span class="brand-title">長照與移工政策追蹤</span>
       </a>
 
       <button
@@ -38,21 +37,21 @@
 
       <nav class="nav-menu" id="nav-menu" aria-label="專題章節導覽">
         <ul class="nav-list">
-          <li><a href="#background" class="nav-link">研究背景</a></li>
+          <li><a href="#origin" class="nav-link">爭議起源</a></li>
+          <li><a href="#regulations" class="nav-link">法規沿革</a></li>
           <li><a href="#trends" class="nav-link">聲量趨勢</a></li>
-          <li><a href="#diffusion" class="nav-link">來源擴散</a></li>
+          <li><a href="#diffusion" class="nav-link">擴散與文字雲</a></li>
+          <li><a href="#stance" class="nav-link">正反立場</a></li>
           <li><a href="#pain-points" class="nav-link">雇主痛點</a></li>
-          <li><a href="#stance-policy" class="nav-link">立場與政策對照</a></li>
-          <li><a href="#methodology" class="nav-link">研究限制</a></li>
+          <li><a href="#policy-conclusion" class="nav-link">政策建議</a></li>
         </ul>
       </nav>
     </div>
   </header>
 
   <main>
-    <!-- Hero 主視覺區（含視差滾動） -->
+    <!-- Hero 主視覺區 -->
     <section class="hero-section" id="hero">
-      <!-- 視差背景裝飾圖層 -->
       <div class="hero-parallax-layer layer-grid" data-parallax-speed="0.18" aria-hidden="true"></div>
       <div class="hero-parallax-layer layer-shapes" data-parallax-speed="0.32" aria-hidden="true">
         <svg viewBox="0 0 1440 700" preserveAspectRatio="xMidYMid slice" class="hero-bg-svg">
@@ -60,13 +59,12 @@
           <circle cx="220" cy="520" r="170" fill="var(--color-secondary)" opacity="0.08" />
           <circle cx="980" cy="540" r="130" fill="var(--color-sage)" opacity="0.18" />
           <path d="M-50,460 Q320,340 680,440 T1490,320" fill="none" stroke="var(--color-primary)" stroke-width="2" stroke-dasharray="6 8" opacity="0.25" />
-          <path d="M-50,500 Q360,390 740,480 T1490,360" fill="none" stroke="var(--color-secondary)" stroke-width="2" opacity="0.22" />
         </svg>
       </div>
 
       <div class="container hero-content">
         <div class="editorial-kicker">
-          <span class="kicker-tag">長照議題專題報導</span>
+          <span class="kicker-tag">國立政治大學｜社交與行動媒體專題</span>
           <span class="kicker-period" id="hero-period"></span>
         </div>
 
@@ -75,255 +73,401 @@
 
         <div class="hero-lead-box reveal-on-scroll">
           <p class="hero-lead-text" id="hero-lead-text"></p>
-          <div class="hero-audience-tags">
-            <span class="audience-pill">報導視角：第三方長照議題記者</span>
-            <span class="audience-pill">政策對話對象：勞動部、衛福部、長照家庭雇主</span>
-          </div>
-        </div>
-
-        <!-- 核心研究問題（4 張互動小卡，由 script.js 動態渲染） -->
-        <div class="research-questions-wrapper" id="background">
-          <div class="subsection-header">
-            <span class="section-index">00 / 核心研究提問</span>
-            <h2 class="subsection-title">四個問題，拆解社群情緒背後的制度斷層</h2>
-            <p class="subsection-hint">點擊或懸停卡片，檢視各研究提問的觀察切入點</p>
-          </div>
-          <div class="rq-grid" id="rq-grid"></div>
+          <div class="hero-meta-grid" id="hero-meta-grid"></div>
         </div>
       </div>
     </section>
 
-    <!-- 1. 聲量趨勢觀測（Trend Analysis） -->
-    <section class="report-section" id="trends">
+    <!-- 1. 近期外籍移工懷孕爭議：Threads 貼文與新聞影片截圖 -->
+    <section class="report-section" id="origin">
       <div class="container">
         <header class="section-header reveal-on-scroll">
-          <span class="section-index">01 / 聲量趨勢觀測（TREND ANALYSIS）</span>
-          <h2 class="section-title">從潛伏到引爆：十月單月引爆全期逾四成討論熱度</h2>
+          <span class="section-index">01 / 爭議起源（THE TRIGGER）</span>
+          <h2 class="section-title">等了五個月的幫傭，來台不到一個月懷孕了</h2>
           <p class="section-desc">
-            追蹤 2026 年 3 月至 10 月共 8 個月的社群與新聞資料庫，事件在 10 月初由 Threads 雇主求助貼文點燃，並隨著官方澄清與媒體個案報導出現三波明顯高峰。
+            10 月 3 日一名雇主在 Threads 發文求助，引爆全台社群與新聞媒體對外籍看護懷孕制度的討論。
           </p>
         </header>
 
-        <!-- 關鍵數據亮點卡（由 script.js 動態渲染） -->
+        <div class="origin-grid">
+          <!-- 左側：Threads 貼文版面模擬 + 逐則跳出實際留言 -->
+          <article class="threads-mock-card reveal-on-scroll" id="threads-mock-card">
+            <div class="threads-header">
+              <div class="threads-avatar">林</div>
+              <div class="threads-author-info">
+                <div class="threads-author-row">
+                  <span class="threads-handle">@juliatingyu</span>
+                  <span class="threads-date">2026/10/03</span>
+                </div>
+                <span class="threads-tag">Threads 原貼文重現</span>
+              </div>
+              <a
+                href="https://www.threads.com/@juliatingyu/post/DeDTMM6klDS?xmt=AQG0WzWA07MY0SjXIuxzSparwWIipaqmmS5xzbSIWsrZQIanJJY5fXELkGct2v9Rp9QscV8"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="source-pill-link"
+              >查看原貼文 ↗</a>
+            </div>
+            <div class="threads-body">
+              <p>等了長達 5 個月終於盼來印尼籍家庭幫傭（9/2 入境台灣、9/4 到家），不到一個月在廁所聽到嘔吐聲，驗孕棒一驗竟出現兩條線。</p>
+              <p>帶去就醫確認懷孕後，仲介僅稱依規定只能退半數費用，甚至一度失聯超過 24 小時，只能緊急撥打 1955 專線備案⋯⋯</p>
+            </div>
+            <div class="threads-comments-header">
+              <span>網友實際留言反應（依序浮出）</span>
+              <button type="button" class="replay-btn" id="replay-threads-btn">重播留言動畫</button>
+            </div>
+            <div class="threads-comments-stream" id="threads-comments-stream"></div>
+          </article>
+
+          <!-- 右側：10/5 新聞影片截圖與報導連結 -->
+          <article class="news-gallery-card reveal-on-scroll">
+            <div class="chart-card-header compact">
+              <div>
+                <h3 class="chart-title">10/5 各大新聞影音與報導截圖</h3>
+                <p class="chart-subtitle">貼文曝光兩日後，TVBS、中視、東森等主流媒體相繼轉載並採訪雇主團體</p>
+              </div>
+            </div>
+
+            <div class="news-screenshots-grid" id="news-screenshots-grid"></div>
+
+            <div class="news-links-strip" id="news-links-strip"></div>
+
+            <div class="chart-source-bar">
+              <span>資料來源：</span>
+              <a href="https://news.tvbs.com.tw/life/4032045" target="_blank" rel="noopener noreferrer">TVBS 新聞網</a> ·
+              <a href="https://today.line.me/tw/v3/article/mWpzR1m" target="_blank" rel="noopener noreferrer">LINE TODAY</a> ·
+              <a href="https://www.i-meihua.com/Article/Detail/57098" target="_blank" rel="noopener noreferrer">梅花新聞網</a> ·
+              <a href="https://news.ebc.net.tw/news/society/574247" target="_blank" rel="noopener noreferrer">東森新聞</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. 法規沿革與 2025 指引（滾軸時間軸設計） -->
+    <section class="report-section section-alt" id="regulations">
+      <div class="container">
+        <header class="section-header reveal-on-scroll">
+          <span class="section-index">02 / 法規沿革（LEGAL TIMELINE）</span>
+          <h2 class="section-title">從取消妊娠檢查到 2025 婦幼權益指引</h2>
+          <p class="section-desc">
+            基於生育權、醫療隱私與性別平等原則，台灣逐步取消移工妊娠檢查並確立「不得因懷孕解僱」規範。
+          </p>
+        </header>
+
+        <!-- 左側摘要卡 + 右側橫向滑動時間軸 -->
+        <article class="chart-card reg-timeline-layout reveal-on-scroll">
+          <div class="reg-detail-card" id="reg-detail-card"></div>
+
+          <div class="reg-scroll-area">
+            <div class="reg-scroll-hint">← 左右滑動或點擊年份節點檢視法規變化 →</div>
+            <div class="reg-horizontal-track" id="reg-horizontal-track" role="tablist" aria-label="法規年份時間軸"></div>
+          </div>
+        </article>
+
+        <!-- 2025 勞動部「移工婦幼權益保障指引」五大摘要 -->
+        <article class="chart-card reveal-on-scroll" style="margin-top: 24px;">
+          <div class="chart-card-header compact">
+            <div>
+              <h3 class="chart-title">2025 年《移工婦幼權益保障指引》五大核心規範</h3>
+              <p class="chart-subtitle">點擊各項連結可直接查閱主管機關法源與線上系統</p>
+            </div>
+            <a
+              href="https://www.wda.gov.tw/News_Content.aspx?n=66&s=17377"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="source-pill-link"
+            >勞動部官方指引 ↗</a>
+          </div>
+          <div class="guideline-cards-grid" id="guideline-cards-grid"></div>
+          <div class="chart-source-bar">
+            <span>資料來源：</span>
+            <a href="https://www.wda.gov.tw/News_Content.aspx?n=66&s=17377" target="_blank" rel="noopener noreferrer">勞動部勞動力發展署（2025/01/06）</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 3. 聲量趨勢觀測（Trend Analysis） -->
+    <section class="report-section" id="trends">
+      <div class="container">
+        <header class="section-header reveal-on-scroll">
+          <span class="section-index">03 / 聲量趨勢觀測（TREND ANALYSIS）</span>
+          <h2 class="section-title">3 月伏筆、10 月引爆：單月貢獻逾四成討論熱度</h2>
+          <p class="section-desc">
+            追蹤 2026/03/01 – 2026/10/31 社群聲量，除了 10 月爆發三波高峰，3 月泰博科技工會案與補助謠言查核已埋下討論伏筆。
+          </p>
+        </header>
+
         <div class="kpi-grid reveal-on-scroll" id="trend-kpi-grid"></div>
 
-        <!-- 互動折線圖卡片 -->
+        <!-- 簡化後互動折線圖卡片 -->
         <article class="chart-card reveal-on-scroll">
           <div class="chart-card-header">
             <div>
               <h3 class="chart-title" id="trend-chart-title"></h3>
               <p class="chart-subtitle" id="trend-chart-subtitle"></p>
             </div>
-            <!-- 互動切換按鈕 -->
             <div class="segmented-control" role="group" aria-label="趨勢圖時間尺度切換">
               <button type="button" class="segment-btn active" data-trend-mode="eightMonths">
-                全期 8 個月（3月–10月）
+                全期（3月–10月）
               </button>
               <button type="button" class="segment-btn" data-trend-mode="octoberStages">
-                10月爆發期（醞釀／爆發／擴散）
+                10月爆發期（每日）
               </button>
             </div>
           </div>
 
-          <!-- 階段圖例與快速篩選（10月模式顯示） -->
           <div class="phase-legend-bar" id="trend-phase-bar"></div>
-
-          <!-- SVG 折線圖容器 -->
           <div class="svg-chart-wrapper" id="trend-chart-container"></div>
-
-          <!-- 關鍵事件節點互動說明面板 -->
           <div class="milestone-panel" id="trend-milestone-panel"></div>
+
+          <div class="chart-source-bar">
+            <span>資料來源：</span>
+            <a href="https://www.opview.com.tw/" target="_blank" rel="noopener noreferrer">OpView 社群口碑資料庫（2026/03–2026/10）</a>｜本研究整理
+          </div>
+        </article>
+
+        <!-- 3月前導事件與實際留言摘錄 -->
+        <article class="chart-card reveal-on-scroll" style="margin-top: 24px;">
+          <div class="chart-card-header compact">
+            <div>
+              <h3 class="chart-title">前導爭議回顧：2026 年 3 月關鍵事件與社群留言</h3>
+              <p class="chart-subtitle">從泰博科技工會事件到「150 萬補助」事實查核，社群已對社福與勞健保脫鉤展開激辯</p>
+            </div>
+          </div>
+          <div class="march-events-grid" id="march-events-grid"></div>
+          <div class="chart-source-bar">
+            <span>相關連結：</span>
+            <a href="https://reurl.cc/Wy3aRL" target="_blank" rel="noopener noreferrer">BBC 中文 FB 貼文</a> ·
+            <a href="https://www.threads.com/@kaphuetiunn/post/DV0CYA_E4h_" target="_blank" rel="noopener noreferrer">Threads 闢謠建議</a> ·
+            <a href="https://reurl.cc/69agXV" target="_blank" rel="noopener noreferrer">TFC 台灣事實查核中心</a>
+          </div>
         </article>
       </div>
     </section>
 
-    <!-- 視差過場橫幅 1 -->
-    <aside class="parallax-banner" aria-label="報導觀察引言">
-      <div class="banner-parallax-bg" data-parallax-speed="0.22" aria-hidden="true"></div>
-      <div class="container banner-inner reveal-on-scroll">
-        <span class="banner-label">輿論擴散觀察</span>
-        <blockquote class="banner-quote">
-          「超過九成聲量集中於演算法高度推播的社群平台，當制度細節在短貼文中被簡化為『雇主無償養全家』，焦慮便迅速取代了對現行轉出與喘息機制的理性檢視。」
-        </blockquote>
-      </div>
-    </aside>
-
-    <!-- 2. 來源分佈與傳播擴散（Source & Diffusion） -->
+    <!-- 4. 來源分佈、擴散與闢謠前後文字雲 -->
     <section class="report-section section-alt" id="diffusion">
       <div class="container">
         <header class="section-header reveal-on-scroll">
-          <span class="section-index">02 / 來源分佈與傳播擴散（SOURCE &amp; DIFFUSION）</span>
-          <h2 class="section-title">社群平台主導 92.9% 聲量，Threads 引爆、新聞粉專放大</h2>
-          <p class="section-desc">
-            輿論並非由傳統新聞稿率先發動，而是呈現「草根社群引爆 → 政黨與主流媒體粉專轉載 → 官方澄清留言區延燒」的三階段擴散路徑。
-          </p>
+          <span class="section-index">04 / 來源擴散與文字雲（DIFFUSION &amp; WORD CLOUD）</span>
+          <h2 class="section-title">社群平台佔 93%，闢謠前後關鍵字從「月子中心」轉向「勞動部」</h2>
         </header>
 
         <div class="two-col-grid diffusion-grid">
-          <!-- 左欄：來源佔比互動環圈圖 -->
           <article class="chart-card reveal-on-scroll">
             <div class="chart-card-header compact">
               <div>
-                <h3 class="chart-title">媒體來源結構佔比</h3>
-                <p class="chart-subtitle">滑鼠懸停或點擊區塊檢視各來源主力平台</p>
+                <h3 class="chart-title">媒體來源佔比</h3>
+                <p class="chart-subtitle">懸停或點擊檢視各平台分佈</p>
               </div>
             </div>
             <div class="donut-layout">
               <div class="svg-donut-wrapper" id="source-donut-container"></div>
               <div class="donut-legend-list" id="source-donut-legend"></div>
             </div>
+            <div class="chart-source-bar">
+              <span>資料來源：</span>
+              <a href="https://www.opview.com.tw/" target="_blank" rel="noopener noreferrer">OpView 社群口碑資料庫（2026）</a>
+            </div>
           </article>
 
-          <!-- 右欄：熱門頻道 Top 10 橫向長條圖 -->
           <article class="chart-card reveal-on-scroll">
             <div class="chart-card-header compact">
               <div>
-                <h3 class="chart-title">熱門討論頻道 Top 10</h3>
-                <p class="chart-subtitle">涵蓋 Threads 關鍵字、政黨粉專、主流新聞台與事實查核中心（單位：則）</p>
+                <h3 class="chart-title">熱門討論頻道 Top 8</h3>
+                <p class="chart-subtitle">Threads、政黨與新聞粉專為主力擴散節點（單位：則）</p>
               </div>
             </div>
             <div class="svg-chart-wrapper" id="top-channels-container"></div>
+            <div class="chart-source-bar">
+              <span>關鍵擴散貼文：</span>
+              <a href="https://www.facebook.com/reel/1888000508831182" target="_blank" rel="noopener noreferrer">TVBS Reel</a> ·
+              <a href="https://www.facebook.com/100063747805323/posts/1759995022802074/" target="_blank" rel="noopener noreferrer">FB 討論串</a> ·
+              <a href="https://www.threads.com/@yfeyes/post/DePRB0-j_wd" target="_blank" rel="noopener noreferrer">Threads 串文</a>
+            </div>
           </article>
         </div>
 
-        <!-- 傳播路徑三階段時間軸 -->
-        <article class="timeline-card reveal-on-scroll">
-          <div class="timeline-card-header">
-            <h3 class="chart-title">輿論傳播路徑三階段演變</h3>
-            <p class="chart-subtitle">從個人經驗貼文到公共政策攻防的擴散軌跡</p>
+        <!-- 10/13 勞動部闢謠前後文字雲對照 -->
+        <article class="chart-card reveal-on-scroll" style="margin-top: 24px;">
+          <div class="chart-card-header compact">
+            <div>
+              <h3 class="chart-title">10/13 勞動部澄清前後：社群文字雲變化</h3>
+              <p class="chart-subtitle">
+                勞動部澄清家事移工適用無薪產假、無育嬰留停津貼，並提供 1966 長照 3.0 每年 52 日喘息服務
+              </p>
+            </div>
+            <a
+              href="https://www.mol.gov.tw/1607/1632/1633/99490/"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="source-pill-link"
+            >勞動部官方新聞稿 ↗</a>
           </div>
-          <div class="diffusion-steps-grid" id="diffusion-steps-grid"></div>
+
+          <div class="wordcloud-compare-grid">
+            <figure class="wc-figure">
+              <div class="wc-badge wc-before">10/13 闢謠前（2026/10/01–10/12）</div>
+              <img src="assets/wordcloud-before.png" alt="10/13勞動部闢謠前社群文字雲，焦點為無償月子中心與外傭懷孕" loading="lazy" />
+              <figcaption>討論聚焦「無償月子中心」、「外傭懷孕」、「黑戶寶寶」。</figcaption>
+            </figure>
+            <figure class="wc-figure">
+              <div class="wc-badge wc-after">10/13 闢謠後（2026/10/13–10/31）</div>
+              <img src="assets/wordcloud-after.png" alt="10/13勞動部闢謠後社群文字雲，焦點轉向勞動部、伺候安胎與合意解約" loading="lazy" />
+              <figcaption>關鍵字轉向「勞動部」、「伺候安胎」、「合意解約」、「空窗期」。</figcaption>
+            </figure>
+          </div>
+
+          <div class="chart-source-bar">
+            <span>資料來源：</span>
+            <a href="https://www.opview.com.tw/" target="_blank" rel="noopener noreferrer">OpView 社群口碑資料庫（2026/10/01–10/31）</a>｜
+            <a href="https://www.mol.gov.tw/1607/1632/1633/99490/" target="_blank" rel="noopener noreferrer">勞動部澄清新聞稿</a>
+          </div>
         </article>
       </div>
     </section>
 
-    <!-- 3. 雇主三大痛點與交叉連動（Employer Pain Points） -->
-    <section class="report-section" id="pain-points">
+    <!-- 5. 支持與反對：滾動變色背景 + 實際留言對照 -->
+    <section class="report-section stance-scroll-section" id="stance">
       <div class="container">
         <header class="section-header reveal-on-scroll">
-          <span class="section-index">03 / 雇主三大痛點與交叉連動（EMPLOYER PAIN POINTS）</span>
-          <h2 class="section-title">解約卡關引爆經濟焦慮：67.2% 貼文直指無法解約與轉出困境</h2>
+          <span class="section-index">05 / 正反立場交鋒（PROS &amp; CONS）</span>
+          <h2 class="section-title">社群正反意見交鋒與實際言論</h2>
           <p class="section-desc">
-            針對雇主困境相關貼文進行維度標註，去重後共 4,519 則貼文，但三項痛點累計提及 5,170 則，顯示多數家庭面臨的是環環相扣的複合型壓力。
+            情緒指標呈現高度負面（P/N 比 0.18），但深入檢視實際留言可見「雇主／制度檢討方」與「移工權益支持方」各有具體論述。
           </p>
         </header>
 
-        <!-- 核心洞察摘要橫幅（由 script.js 動態渲染） -->
-        <div class="insight-summary-strip reveal-on-scroll" id="pain-summary-strip"></div>
+        <!-- 滾動觸發正反對比 Bar -->
+        <article class="chart-card reveal-on-scroll">
+          <div class="chart-card-header compact">
+            <div>
+              <h3 class="chart-title">社群立場分佈與情緒指標對照</h3>
+              <p class="chart-subtitle">自動化正負情緒比（P/N = 0.18）vs. 實際社群平台立場與言論</p>
+            </div>
+          </div>
+
+          <div class="stance-dual-bar" id="stance-dual-bar">
+            <div class="stance-bar-labels">
+              <span class="stance-label-left">反對現行規範／雇主檢討方（負面聲量 1,283 則）</span>
+              <span class="stance-label-right">支持移工權益方（含粉專積極回覆 52 則等）</span>
+            </div>
+            <div class="stance-bar-track">
+              <div class="stance-bar-fill-left" style="width: 84.9%;">84.9% 負面／質疑</div>
+              <div class="stance-bar-fill-right" style="width: 15.1%;">15.1%</div>
+            </div>
+          </div>
+
+          <div class="stance-columns-grid" id="stance-columns-grid"></div>
+
+          <div class="chart-source-bar">
+            <span>資料來源：</span>
+            <a href="https://www.opview.com.tw/" target="_blank" rel="noopener noreferrer">OpView 社群口碑資料庫（2026）</a>｜
+            <a href="https://www.facebook.com/hashtag/%E5%8B%9E%E5%8B%95%E9%83%A8" target="_blank" rel="noopener noreferrer">FB 粉專台聯黨</a> ·
+            <a href="https://www.mol.gov.tw/1607/1632/1633/99490/" target="_blank" rel="noopener noreferrer">勞動部／移工在台灣／婦女新知等粉專回覆整理</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 6. 雇主痛點分析：簡化圖表 + 文字雲 -->
+    <section class="report-section section-alt" id="pain-points">
+      <div class="container">
+        <header class="section-header reveal-on-scroll">
+          <span class="section-index">06 / 雇主痛點分析（EMPLOYER PAIN POINTS）</span>
+          <h2 class="section-title">67.2% 貼文直指解約困難，四成伴隨經濟負擔</h2>
+          <p class="section-desc">
+            針對雇主困境維度標註（去重後 4,519 則貼文），多數家庭同時面臨解約、經濟與照顧空窗的複合壓力。
+          </p>
+        </header>
 
         <div class="two-col-grid pain-grid">
-          <!-- 左欄：雇主三大痛點互動長條圖 -->
           <article class="chart-card reveal-on-scroll">
             <div class="chart-card-header">
               <div>
-                <h3 class="chart-title">雇主三大核心痛點聲量排行</h3>
+                <h3 class="chart-title">雇主核心痛點聲量排行</h3>
                 <p class="chart-subtitle" id="pain-chart-subtitle"></p>
               </div>
-              <!-- 切換「提及則數」與「提及率（%）」 -->
               <div class="segmented-control" role="group" aria-label="痛點圖表指標切換">
-                <button type="button" class="segment-btn active" data-pain-metric="count">
-                  提及則數
-                </button>
-                <button type="button" class="segment-btn" data-pain-metric="mentionRate">
-                  提及率（%）
-                </button>
+                <button type="button" class="segment-btn active" data-pain-metric="count">則數</button>
+                <button type="button" class="segment-btn" data-pain-metric="mentionRate">提及率 %</button>
               </div>
             </div>
             <div class="svg-chart-wrapper" id="pain-points-container"></div>
             <div class="pain-detail-cards" id="pain-detail-cards"></div>
+            <div class="chart-source-bar">
+              <span>資料來源：</span>
+              <a href="https://www.opview.com.tw/" target="_blank" rel="noopener noreferrer">OpView 社群口碑資料庫（2026）</a>｜去重總貼文 4,519 則
+            </div>
           </article>
 
-          <!-- 右欄：痛點交叉連動分析卡片 -->
           <article class="chart-card reveal-on-scroll">
             <div class="chart-card-header compact">
               <div>
-                <h3 class="chart-title">痛點交叉連動分析</h3>
-                <p class="chart-subtitle">解約程序停滯如何連帶觸發經濟支出與照顧空窗</p>
+                <h3 class="chart-title">雇主痛點社群文字雲 &amp; 核心訴求</h3>
+                <p class="chart-subtitle">「外勞」、「小孩」、「月子」、「健保」、「薪資」反映家庭第一線焦慮</p>
               </div>
             </div>
-            <div class="cross-linkage-wrapper" id="cross-linkage-container"></div>
+            <figure class="wc-figure single-wc">
+              <img src="assets/wordcloud-pain.png" alt="雇主痛點社群文字雲" loading="lazy" />
+            </figure>
+            <div class="pain-demands-list" id="pain-demands-list"></div>
+            <div class="chart-source-bar">
+              <span>資料來源：</span>
+              <a href="https://www.opview.com.tw/" target="_blank" rel="noopener noreferrer">OpView 社群口碑資料庫（2026）</a>
+            </div>
           </article>
         </div>
       </div>
     </section>
 
-    <!-- 視差過場橫幅 2 -->
-    <aside class="parallax-banner banner-policy" aria-label="政策對話引言">
-      <div class="banner-parallax-bg" data-parallax-speed="0.2" aria-hidden="true"></div>
-      <div class="container banner-inner reveal-on-scroll">
-        <span class="banner-label">制度對話視角</span>
-        <blockquote class="banner-quote">
-          「保障女性移工的生育權與工作權，不應與失能家庭的長照延續性形成零和對立。當法規禁止解僱卻缺乏即時替代人力與過渡補助，基層雇主便成為制度摩擦的第一線承擔者。」
-        </blockquote>
-      </div>
-    </aside>
-
-    <!-- 4. 【待補數據區】正反立場比較與政策回應連動 -->
-    <section class="report-section section-alt" id="stance-policy">
+    <!-- 7. 政策建議、漸層結論與意見信箱 -->
+    <section class="report-section conclusion-gradient-section" id="policy-conclusion">
       <div class="container">
-        <header class="section-header reveal-on-scroll">
-          <div class="section-tag-row">
-            <span class="section-index">04 / 正反立場比較與政策回應連動</span>
-            <span class="pending-badge" id="section4-status-badge">資料擴充模組（支援一鍵替換數據）</span>
-          </div>
-          <h2 class="section-title">情緒指標失真之後：人工立場標註與政府闢謠時序對照</h2>
+        <header class="section-header reveal-on-scroll light-header">
+          <span class="section-index">07 / 政策建議與結論（POLICY &amp; CONCLUSION）</span>
+          <h2 class="section-title">單靠限縮移工權益無法解套：三大政策建議</h2>
           <p class="section-desc">
-            初步透過 OpView 自動化情緒分析發現，社群正面與負面聲量極度懸殊，且系統判定的「正面」多夾雜反諷與歧視言論。本專題改採人工維度標註雙方核心立場，並對照主管機關回應後的輿論變化。
+            點擊或瀏覽以下建議字卡，檢視如何同時保障雇主、移工與被照顧者。
           </p>
         </header>
 
-        <!-- 模組 A：正反兩方立場聲量對比圖與論點落差表 -->
-        <article class="chart-card reveal-on-scroll module-card">
-          <div class="chart-card-header">
-            <div>
-              <span class="module-kicker">模組 A｜立場光譜與核心論點對照</span>
-              <h3 class="chart-title">自動化情緒指標侷限 vs. 人工立場維度分佈</h3>
-              <p class="chart-subtitle">比較「雇主與制度檢討方」與「移工人權與生育權支持方」之聲量結構與資訊落差</p>
+        <!-- 政策建議跳字卡 -->
+        <div class="policy-cards-grid reveal-on-scroll" id="policy-cards-grid"></div>
+
+        <!-- 結論總合卡 -->
+        <article class="conclusion-summary-card reveal-on-scroll" id="conclusion-summary-card"></article>
+
+        <!-- 互動設計：信箱收集意見 -->
+        <article class="feedback-mailbox-card reveal-on-scroll" id="feedback-mailbox">
+          <div class="mailbox-header">
+            <span class="mailbox-badge">民眾意見收集信箱</span>
+            <h3>外籍移工權益與長照政策討論持續發酵</h3>
+            <p>我們希望持續收集第一線雇主、移工與民眾的真實想法，作為後續專題追蹤與政策對話參考。</p>
+          </div>
+          <form class="mailbox-form" id="mailbox-form">
+            <div class="form-row">
+              <label>
+                <span>您的身分或稱呼</span>
+                <input type="text" id="fb-role" placeholder="例如：長照家屬、雇主、護理人員、一般民眾" required />
+              </label>
+              <label>
+                <span>電子信箱（選填，供後續追蹤聯繫）</span>
+                <input type="email" id="fb-email" placeholder="example@email.com" />
+              </label>
             </div>
-          </div>
-
-          <!-- 自動化情緒分析限制說明卡（由 script.js 動態渲染） -->
-          <div class="sentiment-audit-box" id="sentiment-audit-box"></div>
-
-          <!-- 立場雙向對比圖 -->
-          <div class="stance-chart-area">
-            <div class="svg-chart-wrapper" id="stance-chart-container"></div>
-          </div>
-
-          <!-- 雙方核心論點與資訊落差比較表 -->
-          <div class="table-responsive" id="stance-comparison-table-wrapper"></div>
-        </article>
-
-        <!-- 模組 B：雇主主張與政府闢謠／政策調整時間軸對照 -->
-        <article class="chart-card reveal-on-scroll module-card">
-          <div class="chart-card-header">
-            <div>
-              <span class="module-kicker">模組 B｜政策攻防與聲量波動追蹤</span>
-              <h3 class="chart-title">雇主訴求演變與勞動部／衛福部回應時間軸</h3>
-              <p class="chart-subtitle">檢視各時間節點之民間訴求、主管機關闢謠／政策說明及後續聲量增減幅度</p>
+            <label>
+              <span>您的想法或政策建議</span>
+              <textarea id="fb-message" rows="3" placeholder="歡迎分享您對長照人力、喘息服務或移工權益的看法⋯⋯" required></textarea>
+            </label>
+            <div class="form-actions">
+              <button type="submit" class="submit-btn">送出意見</button>
+              <span class="form-status" id="form-status" role="status" aria-live="polite"></span>
             </div>
-          </div>
-          <div class="policy-timeline-list" id="policy-timeline-container"></div>
+          </form>
         </article>
-      </div>
-    </section>
-
-    <!-- 5. 研究方法與資料蒐集限制（Methodology & Limitations） -->
-    <section class="report-section" id="methodology">
-      <div class="container">
-        <header class="section-header reveal-on-scroll">
-          <span class="section-index">05 / 研究方法與資料蒐集限制（METHODOLOGY &amp; LIMITATIONS）</span>
-          <h2 class="section-title">觀測邏輯說明與社群語料分析的四大限制</h2>
-          <p class="section-desc">
-            為確保報導數據之透明度與嚴謹度，以下公開本研究於 OpView 社群口碑資料庫之觀測設定邏輯，以及在自動化語意分析過程中所辨識出的限制。
-          </p>
-        </header>
-
-        <!-- OpView 觀測條件概念卡 -->
-        <article class="methodology-spec-card reveal-on-scroll" id="methodology-spec-card"></article>
-
-        <!-- 四大研究困難卡片 -->
-        <div class="limitations-grid reveal-on-scroll" id="limitations-grid"></div>
       </div>
     </section>
   </main>
@@ -333,14 +477,21 @@
     <div class="container footer-inner">
       <div class="footer-brand">
         <p class="footer-credit" id="footer-credit"></p>
-        <p class="footer-note">本專題旨在透過客觀輿情數據，促成雇主權益、長照資源與移工生育保障之間的理性政策對話。</p>
+        <p class="footer-note" id="footer-note"></p>
       </div>
       <a href="#hero" class="back-to-top">回到頂部 ↑</a>
     </div>
   </footer>
 
-  <!-- 全域跟隨游標動態提示框（Custom Tooltip） -->
+  <!-- 全域跟隨游標動態提示框 -->
   <div class="custom-tooltip" id="custom-tooltip" role="tooltip" aria-hidden="true"></div>
+
+  <!-- 圖片燈箱（點擊截圖放大檢視） -->
+  <div class="lightbox-modal" id="lightbox-modal" aria-hidden="true" role="dialog" aria-label="圖片放大檢視">
+    <button type="button" class="lightbox-close" id="lightbox-close" aria-label="關閉放大圖片">✕</button>
+    <img src="" alt="" id="lightbox-img" />
+    <p id="lightbox-caption"></p>
+  </div>
 
   <script src="script.js"></script>
 </body>
