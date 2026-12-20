@@ -896,14 +896,14 @@ const REPORT_DATA = {
       before: {
         badge: "10/13 闢謠前（2026/10/01–10/12）",
         badgeClass: "wc-badge wc-before",
-        src: "assets/wordcloud-before.png",
+        src: "assets/wordcloud-before.jpeg",
         alt: "10/13勞動部闢謠前社群文字雲，焦點為無償月子中心與外傭懷孕",
         caption: "討論聚焦「無償月子中心」、「外傭懷孕」、「黑戶寶寶」。"
       },
       after: {
         badge: "10/13 闢謠後（2026/10/13–10/31）",
         badgeClass: "wc-badge wc-after",
-        src: "assets/wordcloud-after.png",
+        src: "assets/wordcloud-after.jpeg",
         alt: "10/13勞動部闢謠後社群文字雲，焦點轉向勞動部、伺候安胎與合意解約",
         caption: "關鍵字轉向「勞動部」、「伺候安胎」、「合意解約」、「空窗期」。"
       }
