@@ -2388,6 +2388,30 @@ body {
 /* 單一文字雲大圖檢視 */
 .wordcloud-single-viewer {
   margin-top: 8px;
+  display: grid;
+  grid-template-areas: "wordcloud";
+  --wc-progress: 0;
+}
+
+.wordcloud-scroll-stage {
+  min-height: 155vh;
+}
+
+.wordcloud-sticky-content {
+  position: sticky;
+  top: calc(var(--header-height) + 24px);
+}
+
+.wc-layer {
+  grid-area: wordcloud;
+  align-self: start;
+  z-index: 0;
+  opacity: calc(1 - var(--wc-progress));
+}
+
+.wc-layer.wc-after-layer {
+  z-index: 1;
+  opacity: var(--wc-progress);
 }
 
 .wc-large {

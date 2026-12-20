@@ -899,42 +899,34 @@ const REPORT_DATA = {
     });
     barContainer.appendChild(barSvg);
 
-    // 10/13 勞動部闢謠前後文字雲切換
-    const wcData = {
-      before: {
-        badge: "10/13 闢謠前（2026/10/01–10/12）",
-        badgeClass: "wc-badge wc-before",
-        src: "assets/wordcloud-before.jpeg",
-        alt: "10/13勞動部闢謠前社群文字雲，焦點為無償月子中心與外傭懷孕",
-        caption: "討論聚焦「無償月子中心」、「外傭懷孕」、「黑戶寶寶」。"
-      },
-      after: {
-        badge: "10/13 闢謠後（2026/10/13–10/31）",
-        badgeClass: "wc-badge wc-after",
-        src: "assets/wordcloud-after.jpeg",
-        alt: "10/13勞動部闢謠後社群文字雲，焦點轉向勞動部、伺候安胎與合意解約",
-        caption: "關鍵字轉向「勞動部」、「伺候安胎」、「合意解約」、「空窗期」。"
-      }
+    const wcStage = document.getElementById("wordcloud-scroll-stage");
+    const wcStickyContent = document.getElementById("wordcloud-sticky-content");
+    const wcViewer = document.getElementById("wordcloud-viewer");
+    const wcAfterLayer = wcViewer.querySelector(".wc-after-layer");
+
+    const updateWordcloudTransition = () => {
+      const stageTop = wcStage.getBoundingClientRect().top + window.scrollY;
+      const stickyTop = parseFloat(getComputedStyle(wcStickyContent).top) || 0;
+      const scrollRange = wcStage.offsetHeight - wcStickyContent.offsetHeight;
+      const progress = scrollRange > 0
+        ? Math.max(0, Math.min(1, (window.scrollY - (stageTop - stickyTop)) / scrollRange))
+        : 0;
+
+      wcViewer.style.setProperty("--wc-progress", progress.toFixed(3));
+      wcAfterLayer.setAttribute("aria-hidden", String(progress < 0.5));
     };
 
-    const wcButtons = document.querySelectorAll("[data-wc-mode]");
-    const wcBadge = document.getElementById("wc-badge");
-    const wcImg = document.getElementById("wc-image");
-    const wcCap = document.getElementById("wc-caption");
-
-    wcButtons.forEach((btn) => {
-      btn.addEventListener("click", () => {
-        const mode = btn.dataset.wcMode;
-        const entry = wcData[mode];
-        if (!entry) return;
-        wcButtons.forEach((b) => b.classList.toggle("active", b.dataset.wcMode === mode));
-        wcBadge.className = entry.badgeClass;
-        wcBadge.textContent = entry.badge;
-        wcImg.src = entry.src;
-        wcImg.alt = entry.alt;
-        wcCap.textContent = entry.caption;
+    let updateScheduled = false;
+    window.addEventListener("scroll", () => {
+      if (updateScheduled) return;
+      updateScheduled = true;
+      window.requestAnimationFrame(() => {
+        updateScheduled = false;
+        updateWordcloudTransition();
       });
-    });
+    }, { passive: true });
+    window.addEventListener("resize", updateWordcloudTransition);
+    updateWordcloudTransition();
   }
 
   // 5. 渲染正反立場實際留言與分色背景

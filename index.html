@@ -255,31 +255,32 @@
           </article>
         </div>
 
-        <!-- 10/13 勞動部闢謠前後文字雲切換 -->
+        <!-- 10/13 勞動部闢謠前後文字雲滾動融接 -->
         <article class="chart-card reveal-on-scroll" style="margin-top: 24px;">
-          <div class="chart-card-header">
-            <div>
-              <h3 class="chart-title">10/13 勞動部澄清前後：社群文字雲變化</h3>
-              <p class="chart-subtitle">
-                勞動部澄清家事移工適用無薪產假、無育嬰留停津貼，並提供 1966 長照 3.0 每年 52 日喘息服務
-              </p>
-            </div>
-            <div class="segmented-control" role="group" aria-label="文字雲切換">
-              <button type="button" class="segment-btn active" data-wc-mode="before">
-                10/13 闢謠前
-              </button>
-              <button type="button" class="segment-btn" data-wc-mode="after">
-                10/13 闢謠後
-              </button>
-            </div>
-          </div>
+          <div class="wordcloud-scroll-stage" id="wordcloud-scroll-stage">
+            <div class="wordcloud-sticky-content" id="wordcloud-sticky-content">
+              <div class="chart-card-header">
+                <div>
+                  <h3 class="chart-title">10/13 勞動部澄清前後：社群文字雲變化</h3>
+                  <p class="chart-subtitle">
+                    勞動部澄清家事移工適用無薪產假、無育嬰留停津貼，並提供 1966 長照 3.0 每年 52 日喘息服務
+                  </p>
+                </div>
+              </div>
 
-          <div class="wordcloud-single-viewer" id="wordcloud-viewer">
-            <figure class="wc-figure wc-large">
-              <div class="wc-badge wc-before" id="wc-badge">10/13 闢謠前（2026/10/01–10/12）</div>
-              <img id="wc-image" src="assets/wordcloud-before.jpeg" alt="10/13勞動部闢謠前社群文字雲，焦點為無償月子中心與外傭懷孕" />
-              <figcaption id="wc-caption">討論聚焦「無償月子中心」、「外傭懷孕」、「黑戶寶寶」。</figcaption>
-            </figure>
+              <div class="wordcloud-single-viewer" id="wordcloud-viewer" style="--wc-progress: 0">
+                <figure class="wc-figure wc-large wc-layer wc-before-layer">
+                  <div class="wc-badge wc-before">10/13 闢謠前（2026/10/01–10/12）</div>
+                  <img src="assets/wordcloud-before.jpeg" alt="10/13勞動部闢謠前社群文字雲，焦點為無償月子中心與外傭懷孕" />
+                  <figcaption>討論聚焦「無償月子中心」、「外傭懷孕」、「黑戶寶寶」。</figcaption>
+                </figure>
+                <figure class="wc-figure wc-large wc-layer wc-after-layer" aria-hidden="true">
+                  <div class="wc-badge wc-after">10/13 闢謠後（2026/10/13–10/31）</div>
+                  <img src="assets/wordcloud-after.jpeg" alt="10/13勞動部闢謠後社群文字雲，焦點轉向勞動部、伺候安胎與合意解約" />
+                  <figcaption>關鍵字轉向「勞動部」、「伺候安胎」、「合意解約」、「空窗期」。</figcaption>
+                </figure>
+              </div>
+            </div>
           </div>
         </article>
       </div>
