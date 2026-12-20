@@ -68,34 +68,33 @@ const REPORT_DATA = {
       {
         src: "assets/tvbs-news-1005.jpg",
         caption: "TVBS 新聞（10/05）：「外傭懷孕不得解聘 雇主怨：變無償月子中心」",
-        alt: "TVBS新聞 1005 新聞畫面截圖：外傭懷孕不得解聘，雇主怨變無償月子中心"
+        alt: "TVBS新聞 1005 新聞畫面截圖：外傭懷孕不得解聘，雇主怨變無償月子中心",
+        url: "https://news.tvbs.com.tw/life/4032045"
       },
       {
         src: "assets/ctv-news-1005.jpg",
         caption: "中視新聞（10/05）：「印傭來台未滿 1 月驗出懷孕？！雇主傻眼仲介神隱？！」",
-        alt: "中視新聞 20261005 主播報導畫面截圖"
+        alt: "中視新聞 20261005 主播報導畫面截圖",
+        url: "https://today.line.me/tw/v3/article/mWpzR1m"
       },
       {
         src: "assets/tvbs-video-2.png",
         caption: "TVBS 訪問台灣看護雇主協會理事長張妲燕：配套沒做好不應全由雇主負擔",
-        alt: "台灣看護雇主協會理事長張妲燕接受TVBS新聞訪問截圖"
+        alt: "台灣看護雇主協會理事長張妲燕接受TVBS新聞訪問截圖",
+        url: "https://news.tvbs.com.tw/life/4032045"
       },
       {
         src: "assets/tvbs-video-1.png",
         caption: "TVBS 影音報導（10/05）：雇主抱怨薪水照發不能解聘，反變全家照顧她",
-        alt: "TVBS影音新聞截圖：外傭懷孕雇主崩潰"
+        alt: "TVBS影音新聞截圖：外傭懷孕雇主崩潰",
+        url: "https://news.tvbs.com.tw/life/4032045"
       },
       {
         src: "assets/tvbs-video-3.png",
         caption: "TVBS 新聞畫面：找人照顧長輩負擔反增，引爆長照家庭討論",
-        alt: "TVBS新聞畫面截圖：找人照顧長輩負擔反增"
+        alt: "TVBS新聞畫面截圖：找人照顧長輩負擔反增",
+        url: "https://www.i-meihua.com/Article/Detail/57098"
       }
-    ],
-    newsLinks: [
-      { label: "TVBS 新聞網報導 ↗", url: "https://news.tvbs.com.tw/life/4032045" },
-      { label: "LINE TODAY 轉載 ↗", url: "https://today.line.me/tw/v3/article/mWpzR1m" },
-      { label: "梅花新聞網 ↗", url: "https://www.i-meihua.com/Article/Detail/57098" },
-      { label: "東森新聞 ↗", url: "https://news.ebc.net.tw/news/society/574247" }
     ]
   },
 
@@ -518,53 +517,14 @@ const REPORT_DATA = {
     const grid = document.getElementById("news-screenshots-grid");
     grid.innerHTML = origin.newsScreenshots
       .map(
-        (shot, idx) => `
-        <figure class="news-shot-item" data-shot-index="${idx}" tabindex="0" role="button" aria-label="放大檢視：${shot.caption}">
+        (shot) => `
+        <a class="news-shot-item" href="${shot.url}" target="_blank" rel="noopener noreferrer" aria-label="開啟報導：${shot.caption}">
           <img src="${shot.src}" alt="${shot.alt}" loading="lazy" />
-          <figcaption>${shot.caption}</figcaption>
-        </figure>
+          <span class="news-shot-caption">${shot.caption}</span>
+        </a>
       `
       )
       .join("");
-
-    document.getElementById("news-links-strip").innerHTML = origin.newsLinks
-      .map(
-        (link) =>
-          `<a href="${link.url}" target="_blank" rel="noopener noreferrer" class="source-pill-link">${link.label}</a>`
-      )
-      .join("");
-
-    // 燈箱綁定
-    const modal = document.getElementById("lightbox-modal");
-    const modalImg = document.getElementById("lightbox-img");
-    const modalCap = document.getElementById("lightbox-caption");
-
-    grid.querySelectorAll(".news-shot-item").forEach((fig) => {
-      const openModal = () => {
-        const shot = origin.newsScreenshots[Number(fig.dataset.shotIndex)];
-        modalImg.src = shot.src;
-        modalImg.alt = shot.alt;
-        modalCap.textContent = shot.caption;
-        modal.classList.add("is-open");
-        modal.setAttribute("aria-hidden", "false");
-      };
-      fig.addEventListener("click", openModal);
-      fig.addEventListener("keydown", (e) => {
-        if (e.key === "Enter" || e.key === " ") {
-          e.preventDefault();
-          openModal();
-        }
-      });
-    });
-
-    const closeModal = () => {
-      modal.classList.remove("is-open");
-      modal.setAttribute("aria-hidden", "true");
-    };
-    document.getElementById("lightbox-close").addEventListener("click", closeModal);
-    modal.addEventListener("click", (e) => {
-      if (e.target === modal) closeModal();
-    });
   }
 
   // 2. 渲染法規沿革時間軸與 2025 指引
