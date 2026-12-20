@@ -2032,15 +2032,7 @@ body {
   margin-bottom: 16px;
 }
 
-/* 5. 正反立場滾動背景切換 & 實際留言欄 */
-.stance-scroll-section {
-  transition: background-color 0.7s ease;
-}
-
-.stance-scroll-section.is-stance-active {
-  background: linear-gradient(90deg, rgba(224, 130, 61, 0.08) 0%, rgba(247, 244, 235, 0.9) 50%, rgba(78, 141, 145, 0.1) 100%);
-}
-
+/* 5. 正反立場分色背景與交替留言欄 */
 .stance-dual-bar {
   margin-bottom: 22px;
 }
@@ -2094,42 +2086,45 @@ body {
 .stance-columns-grid {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
-  gap: 20px;
+  align-items: start;
+  column-gap: 24px;
+  row-gap: 12px;
 }
 
-.stance-col {
-  padding: 18px;
-  border-radius: var(--radius-md);
-  border: 1px solid var(--border-subtle);
-}
-
-.stance-col.con-side {
-  background: rgba(224, 130, 61, 0.06);
-  border-top: 4px solid var(--color-secondary);
-}
-
-.stance-col.pro-side {
-  background: rgba(78, 141, 145, 0.06);
-  border-top: 4px solid var(--color-primary);
-}
-
-.stance-col h4 {
+.stance-side-heading {
   margin: 0 0 12px;
   font-size: 1.05rem;
 }
 
-.actual-quote-card {
-  background: #fff;
-  border: 1px solid var(--border-subtle);
-  border-radius: var(--radius-sm);
-  padding: 12px 14px;
-  margin-bottom: 10px;
-  font-size: 0.85rem;
-  line-height: 1.6;
+.actual-quote-card.con-quote {
+  grid-column: 1;
 }
 
-.actual-quote-card:last-child {
-  margin-bottom: 0;
+.actual-quote-card.pro-quote {
+  grid-column: 2;
+}
+
+.actual-quote-card {
+  background: #fff;
+  border: none;
+  border-radius: var(--radius-sm);
+  padding: 12px 14px;
+  margin: 0;
+  font-size: 0.85rem;
+  line-height: 1.6;
+  box-shadow: 0 4px 14px rgba(35, 51, 69, 0.1);
+}
+
+.actual-quote-card.pro-quote {
+  margin-top: 18px;
+}
+
+.actual-quote-card.reveal-on-scroll {
+  transition-delay: calc(var(--quote-index, 0) * 120ms);
+}
+
+.quote-side-tag {
+  display: none;
 }
 
 .quote-source-tag {
@@ -2338,7 +2333,6 @@ body {
   .origin-grid,
   .reg-timeline-layout,
   .wordcloud-compare-grid,
-  .stance-columns-grid,
   .policy-cards-grid,
   .mailbox-form .form-row {
     grid-template-columns: 1fr;
@@ -2430,6 +2424,34 @@ body {
 @media (max-width: 768px) {
   .stance-scroll-section {
     background: linear-gradient(180deg, #e0823d 0%, #e0823d 50%, #4e8d91 50%, #4e8d91 100%);
+  }
+
+  .stance-columns-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .actual-quote-card.con-quote,
+  .actual-quote-card.pro-quote {
+    grid-column: 1;
+  }
+
+  .stance-side-heading {
+    display: none;
+  }
+
+  .quote-side-tag {
+    display: inline-block;
+    margin-bottom: 4px;
+    font-size: 0.74rem;
+    font-weight: 700;
+  }
+
+  .con-quote .quote-side-tag {
+    color: var(--color-secondary-dark);
+  }
+
+  .pro-quote .quote-side-tag {
+    color: var(--color-primary-dark);
   }
 }
 

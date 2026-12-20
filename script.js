@@ -929,36 +929,29 @@ const REPORT_DATA = {
     });
   }
 
-  // 5. 渲染正反立場實際留言與滾動變色背景
+  // 5. 渲染正反立場實際留言與分色背景
   function renderStanceSection() {
     const { conQuotes, proQuotes } = REPORT_DATA.stance;
+    const quotes = [];
+    for (let index = 0; index < Math.max(conQuotes.length, proQuotes.length); index += 1) {
+      if (conQuotes[index]) quotes.push({ ...conQuotes[index], side: "con" });
+      if (proQuotes[index]) quotes.push({ ...proQuotes[index], side: "pro" });
+    }
+
     document.getElementById("stance-columns-grid").innerHTML = `
-      <div class="stance-col con-side">
-        <h4>反對方／雇主檢討言論</h4>
-        ${conQuotes
-          .map(
-            (q) => `
-          <div class="actual-quote-card">
-            <span class="quote-source-tag">${q.source}</span>
-            <div>${q.text}</div>
-          </div>
-        `
-          )
-          .join("")}
-      </div>
-      <div class="stance-col pro-side">
-        <h4>支持移工權益方言論</h4>
-        ${proQuotes
-          .map(
-            (q) => `
-          <div class="actual-quote-card">
-            <span class="quote-source-tag">${q.source}</span>
-            <div>${q.text}</div>
-          </div>
-        `
-          )
-          .join("")}
-      </div>
+      <h4 class="stance-side-heading">反對方／雇主檢討言論</h4>
+      <h4 class="stance-side-heading">支持移工權益方言論</h4>
+      ${quotes
+        .map(
+          (q, index) => `
+        <div class="actual-quote-card reveal-on-scroll ${q.side}-quote" style="--quote-index: ${index}">
+          <span class="quote-side-tag">${q.side === "con" ? "反對方／雇主檢討言論" : "支持移工權益方言論"}</span>
+          <span class="quote-source-tag">${q.source}</span>
+          <div>${q.text}</div>
+        </div>
+      `
+        )
+        .join("")}
     `;
   }
 
@@ -1103,7 +1096,6 @@ const REPORT_DATA = {
 
     const progressBar = document.getElementById("reading-progress-bar");
     const header = document.getElementById("site-header");
-    const stanceSection = document.getElementById("stance");
 
     window.addEventListener(
       "scroll",
@@ -1112,12 +1104,6 @@ const REPORT_DATA = {
         const docH = document.documentElement.scrollHeight - window.innerHeight;
         progressBar.style.width = `${docH > 0 ? Math.min(100, (scrollTop / docH) * 100) : 0}%`;
         header.classList.toggle("is-scrolled", scrollTop > 20);
-
-        if (stanceSection) {
-          const rect = stanceSection.getBoundingClientRect();
-          const inView = rect.top < window.innerHeight * 0.65 && rect.bottom > window.innerHeight * 0.25;
-          stanceSection.classList.toggle("is-stance-active", inView);
-        }
       },
       { passive: true }
     );
