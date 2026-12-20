@@ -2349,6 +2349,16 @@ body {
   }
 }
 
+@media (min-width: 901px) {
+  .section-header {
+    max-width: 1152px;
+  }
+
+  .section-title {
+    white-space: nowrap;
+  }
+}
+
 
 /* 視覺細節修正：導覽列不換行、KPI 卡片垂直排版 */
 .brand-badge,
