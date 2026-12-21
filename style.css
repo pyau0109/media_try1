@@ -636,6 +636,71 @@ body {
   height: auto;
 }
 
+.bubble-chart-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 250px;
+  align-items: start;
+  gap: 20px;
+}
+
+.bubble-chart-plot {
+  min-width: 0;
+  overflow-x: auto;
+}
+
+.bubble-chart-plot svg {
+  display: block;
+  width: 100%;
+  min-width: 600px;
+  height: auto;
+}
+
+.bubble-node {
+  cursor: pointer;
+  transition: fill-opacity var(--transition-fast), stroke-width var(--transition-fast);
+}
+
+.bubble-node:hover,
+.bubble-node:focus {
+  fill-opacity: 0.9;
+  stroke-width: 3;
+  outline: none;
+}
+
+.bubble-chart-legend {
+  display: grid;
+  gap: 8px;
+  max-height: 470px;
+  overflow-y: auto;
+  padding: 4px 8px 4px 0;
+}
+
+.bubble-legend-item {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-width: 0;
+  color: var(--color-text-muted);
+  font-size: 0.8rem;
+  line-height: 1.4;
+}
+
+.bubble-legend-swatch {
+  flex: 0 0 12px;
+  width: 12px;
+  height: 12px;
+  border: 1px solid var(--bubble-color);
+  border-radius: 50%;
+  background-color: var(--bubble-color);
+  opacity: 0.75;
+}
+
+.bubble-chart-note {
+  margin: 12px 0 0;
+  color: var(--color-text-muted);
+  font-size: 0.82rem;
+}
+
 /* SVG 互動圖表元素過渡效果 */
 .chart-bar,
 .chart-slice,
@@ -1473,6 +1538,15 @@ body {
   .timeline-card,
   .methodology-spec-card {
     padding: 20px 16px;
+  }
+
+  .bubble-chart-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .bubble-chart-legend {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    max-height: 260px;
   }
 
   .policy-row {

@@ -253,6 +253,81 @@ const REPORT_DATA = {
         }
       ]
     },
+    bubbleTrend: {
+      dates: ["10/04", "10/05", "10/06", "10/07", "10/08", "10/09", "10/10"],
+      days: [
+        [
+          ["Threads", "Threads關鍵字搜尋", 53],
+          ["Facebook粉絲團", "中視新聞", 42],
+          ["Facebook粉絲團", "TFC 台灣事實查核中心", 29],
+          ["Facebook粉絲團", "ETtoday新聞雲", 23],
+          ["Facebook粉絲團", "風傳媒", 18],
+          ["YouTube", "中天新聞", 11],
+          ["Facebook粉絲團", "台聯黨", 7],
+          ["Threads", "名辰 mingchen", 4]
+        ],
+        [
+          ["Facebook粉絲團", "中視新聞", 522],
+          ["Facebook粉絲團", "ETtoday新聞雲", 517],
+          ["Facebook粉絲團", "台聯黨", 425],
+          ["Facebook粉絲團", "東森新聞", 221],
+          ["YouTube", "中視新聞", 132],
+          ["Facebook粉絲團", "中時新聞網", 86],
+          ["Threads", "Threads關鍵字搜尋", 85],
+          ["YouTube", "TVBS選新聞", 56]
+        ],
+        [
+          ["Facebook粉絲團", "TVBS 新聞", 2375],
+          ["Ptt", "Gossiping", 816],
+          ["Facebook粉絲團", "中視新聞", 674],
+          ["Threads", "Threads關鍵字搜尋", 644],
+          ["YouTube", "TVBS選新聞", 332],
+          ["Threads", "洪申翰", 175],
+          ["Facebook粉絲團", "自由時報評論網", 160],
+          ["Facebook粉絲團", "台聯黨", 122]
+        ],
+        [
+          ["Threads", "Threads關鍵字搜尋", 1545],
+          ["Facebook粉絲團", "TVBS 新聞", 621],
+          ["Facebook粉絲團", "Z9 的看板", 446],
+          ["Ptt", "Gossiping", 335],
+          ["Facebook粉絲團", "中視新聞", 247],
+          ["Threads", "洪申翰", 109],
+          ["YouTube", "TVBS選新聞", 73],
+          ["Facebook粉絲團", "台聯黨", 60]
+        ],
+        [
+          ["Threads", "Threads關鍵字搜尋", 1173],
+          ["Facebook粉絲團", "TVBS 新聞", 197],
+          ["Threads", "巧芸", 163],
+          ["Facebook粉絲團", "中視新聞", 96],
+          ["Facebook粉絲團", "台聯黨", 49],
+          ["YouTube", "TVBS選新聞", 38],
+          ["Facebook粉絲團", "聯合報", 27],
+          ["Mobile01", "時事_台灣新聞", 21]
+        ],
+        [
+          ["Threads", "Threads關鍵字搜尋", 500],
+          ["Ptt", "Gossiping", 197],
+          ["Facebook粉絲團", "TVBS 新聞", 127],
+          ["Threads", "巧芸", 127],
+          ["Facebook粉絲團", "中視新聞", 26],
+          ["YouTube", "TVBS選新聞", 24],
+          ["Facebook粉絲團", "台灣民眾黨", 10],
+          ["YouTube", "國民大會", 10]
+        ],
+        [
+          ["Threads", "Threads關鍵字搜尋", 571],
+          ["Threads", "巧芸", 114],
+          ["Facebook粉絲團", "TVBS 新聞", 61],
+          ["Ptt", "Gossiping", 33],
+          ["Facebook粉絲團", "中視新聞", 27],
+          ["YouTube", "TVBS選新聞", 24],
+          ["Facebook粉絲團", "Yahoo!奇摩新聞", 24],
+          ["Facebook粉絲團", "勞動部", 22]
+        ]
+      ]
+    },
     marchEvents: [
       {
         date: "2026/03/08",
@@ -630,6 +705,114 @@ const REPORT_DATA = {
       `
       )
       .join("");
+
+    renderBubbleTrend();
+  }
+
+  function renderBubbleTrend() {
+    const { bubbleTrend } = REPORT_DATA.trend;
+    const chart = document.getElementById("bubble-trend-chart");
+    const legend = document.getElementById("bubble-trend-legend");
+    const width = 820;
+    const height = 470;
+    const pad = { top: 28, right: 24, bottom: 58, left: 58 };
+    const plotW = width - pad.left - pad.right;
+    const plotH = height - pad.top - pad.bottom;
+    const maxCount = Math.max(...bubbleTrend.days.flat().map(([, , count]) => count));
+    const colors = new Map();
+    const getColor = (source, channel) => {
+      const key = `${source}|${channel}`;
+      if (!colors.has(key)) {
+        const hue = Math.round((colors.size * 137.508) % 360);
+        colors.set(key, `hsl(${hue} 66% 47%)`);
+      }
+      return colors.get(key);
+    };
+
+    const svg = createSvgElement("svg", {
+      viewBox: `0 0 ${width} ${height}`,
+      class: "svg-chart",
+      role: "group",
+      "aria-label": "10月4日至10日各平台熱門頻道聲量排名氣泡圖"
+    });
+    const getY = (rank) => pad.top + ((rank - 1) / 7) * plotH;
+    const getX = (index) => pad.left + (index / (bubbleTrend.dates.length - 1)) * plotW;
+
+    for (let rank = 1; rank <= 8; rank += 1) {
+      const y = getY(rank);
+      svg.appendChild(createSvgElement("line", {
+        x1: pad.left,
+        y1: y,
+        x2: width - pad.right,
+        y2: y,
+        class: "chart-grid-line"
+      }));
+      const label = createSvgElement("text", {
+        x: pad.left - 12,
+        y: y + 4,
+        "text-anchor": "end",
+        class: "chart-axis-text tabular-nums"
+      });
+      label.textContent = rank;
+      svg.appendChild(label);
+    }
+
+    bubbleTrend.dates.forEach((date, dateIndex) => {
+      const x = getX(dateIndex);
+      const dateLabel = createSvgElement("text", {
+        x,
+        y: height - pad.bottom + 27,
+        "text-anchor": "middle",
+        class: "chart-axis-text"
+      });
+      dateLabel.textContent = date;
+      svg.appendChild(dateLabel);
+
+      bubbleTrend.days[dateIndex].forEach(([source, channel, count], rankIndex) => {
+        const rank = rankIndex + 1;
+        const color = getColor(source, channel);
+        const radius = Math.max(6, Math.sqrt(count / maxCount) * 31);
+        const bubble = createSvgElement("circle", {
+          cx: x,
+          cy: getY(rank),
+          r: radius,
+          fill: color,
+          "fill-opacity": 0.66,
+          stroke: color,
+          "stroke-width": 1.5,
+          class: "chart-node bubble-node",
+          tabindex: 0,
+          role: "button",
+          "aria-label": `${date}，排名第${rank}，${source} ${channel}，${formatNumber(count)} 則`
+        });
+        const tooltip = {
+          badgeText: source,
+          badgeColor: color,
+          title: `${channel}｜${date} 排名第${rank}`,
+          metric: `${formatNumber(count)} 則`
+        };
+        bubble.addEventListener("mouseenter", (event) => showTooltip(event, tooltip));
+        bubble.addEventListener("mousemove", moveTooltip);
+        bubble.addEventListener("mouseleave", hideTooltip);
+        bubble.addEventListener("focus", () => {
+          const rect = bubble.getBoundingClientRect();
+          showTooltip({ clientX: rect.left + rect.width / 2, clientY: rect.top + rect.height / 2 }, tooltip);
+        });
+        bubble.addEventListener("blur", hideTooltip);
+        svg.appendChild(bubble);
+      });
+    });
+
+    chart.replaceChildren(svg);
+    legend.innerHTML = Array.from(colors, ([key, color]) => {
+      const [source, channel] = key.split("|");
+      return `
+        <div class="bubble-legend-item">
+          <span class="bubble-legend-swatch" style="--bubble-color:${color}" aria-hidden="true"></span>
+          <span>${source}｜${channel}</span>
+        </div>
+      `;
+    }).join("");
   }
 
   function drawTrendChart() {
