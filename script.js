@@ -231,9 +231,9 @@ const REPORT_DATA = {
         },
         {
           id: "outbreak",
-          name: "爆發期（10/09–10/17）",
+          name: "爆發期（10/09–10/18）",
           startIndex: 8,
-          endIndex: 16,
+          endIndex: 17,
           color: "#E0823D",
           peakDate: "10/14",
           peakCount: 7497,
@@ -745,7 +745,7 @@ const REPORT_DATA = {
         y1: y,
         x2: width - pad.right,
         y2: y,
-        class: "chart-grid-line"
+        class: "bubble-grid-line"
       }));
       const label = createSvgElement("text", {
         x: pad.left - 12,
@@ -1220,6 +1220,8 @@ const REPORT_DATA = {
       )
       .join("");
 
+    initPolicyCardsScrollSequence();
+
     document.getElementById("conclusion-summary-card").innerHTML = `
       <h3>${conclusion.title}</h3>
       ${conclusion.paragraphs.map((p) => `<p>${p}</p>`).join("")}
@@ -1263,6 +1265,41 @@ const REPORT_DATA = {
         submitBtn.disabled = false;
       }
     });
+  }
+
+  function initPolicyCardsScrollSequence() {
+    const stage = document.querySelector(".policy-scroll-stage");
+    const cardsGrid = document.getElementById("policy-cards-grid");
+    const cards = [...cardsGrid.querySelectorAll(".policy-flip-card")];
+    let updateScheduled = false;
+
+    const updateVisibility = () => {
+      const stageTop = stage.getBoundingClientRect().top + window.scrollY;
+      const stickyTop = parseFloat(window.getComputedStyle(cardsGrid).top) || 0;
+      const scrollDistance = Math.max(1, stage.offsetHeight - cardsGrid.offsetHeight);
+      const progress = Math.max(
+        0,
+        Math.min(1, (window.scrollY - (stageTop - stickyTop)) / scrollDistance)
+      );
+
+      cards.forEach((card, index) => {
+        const revealAt = (index / Math.max(1, cards.length - 1)) * 0.85;
+        card.classList.toggle("is-visible", progress >= revealAt);
+      });
+    };
+
+    const scheduleUpdate = () => {
+      if (updateScheduled) return;
+      updateScheduled = true;
+      window.requestAnimationFrame(() => {
+        updateScheduled = false;
+        updateVisibility();
+      });
+    };
+
+    window.addEventListener("scroll", scheduleUpdate, { passive: true });
+    window.addEventListener("resize", scheduleUpdate);
+    updateVisibility();
   }
 
   // 導覽列、閱讀進度條、滾動顯現與正反區背景切換

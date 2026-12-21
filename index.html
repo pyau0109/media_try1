@@ -390,8 +390,10 @@
           </p>
         </header>
 
-        <!-- 政策建議跳字卡 -->
-        <div class="policy-cards-grid reveal-on-scroll" id="policy-cards-grid"></div>
+        <!-- 政策建議依捲動順序顯示 -->
+        <div class="policy-scroll-stage">
+          <div class="policy-cards-grid" id="policy-cards-grid"></div>
+        </div>
 
         <!-- 結論總合卡 -->
         <article class="conclusion-summary-card reveal-on-scroll" id="conclusion-summary-card"></article>
@@ -421,6 +423,12 @@
             <div class="form-actions">
               <button type="submit" class="submit-btn">送出意見</button>
               <span class="form-status" id="form-status" role="status" aria-live="polite"></span>
+              <a
+                class="government-data-btn"
+                href="https://docs.google.com/spreadsheets/d/1pa1XQgnos-E_Jf35ZxeuK6LIjg8zY5xJ3f5b_MhKp6Q/edit?usp=sharing"
+                target="_blank"
+                rel="noopener noreferrer"
+              >(供政府檢視資料)</a>
             </div>
           </form>
         </article>
